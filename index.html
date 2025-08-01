@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Form Input BBM</title>
+</head>
+<body>
+  <h2>Form Input BBM</h2>
+  <form id="bbmForm">
+    <label>Tanggal Pengisian:</label>
+    <input type="text" name="tanggal_pengisian" placeholder="01/08/2025" required><br><br>
+
+    <label>Waktu Pengisian:</label>
+    <input type="text" name="waktu_pengisian" placeholder="22.48" required><br><br>
+
+    <label>Nama Pelapor:</label>
+    <input type="text" name="nama_pelapor" required><br><br>
+
+    <label>Keterangan:</label>
+    <input type="text" name="keterangan"><br><br>
+
+    <label>Jumlah BBM Masuk:</label>
+    <input type="number" name="jumlah_bbm_masuk"><br><br>
+
+    <label>Foto Delivery Order (URL):</label>
+    <input type="url" name="foto_delivery_order"><br><br>
+
+    <label>Foto Tangki Timbun (URL):</label>
+    <input type="url" name="foto_pengisian_tanki"><br><br>
+
+    <label>Jumlah Pengambilan:</label>
+    <input type="number" name="jumlah_pengambilan"><br><br>
+
+    <label>Foto Pengambilan (URL):</label>
+    <input type="url" name="foto_pengambilan"><br><br>
+
+    <label>Foto Form Pengambilan (URL):</label>
+    <input type="url" name="foto_form_pengambilan"><br><br>
+
+    <label>Nama Alat:</label>
+    <input type="text" name="nama_alat"><br><br>
+
+    <label>Operator/SPV:</label>
+    <input type="text" name="operator_spv"><br><br>
+
+    <label>Pemilik Alat Sewa:</label>
+    <input type="text" name="pemilik_alat"><br><br>
+
+    <label>Jumlah Pengisian:</label>
+    <input type="number" name="jumlah_pengisian"><br><br>
+
+    <label>Nomor BON:</label>
+    <input type="text" name="nomor_bon"><br><br>
+
+    <label>Kegiatan:</label>
+    <input type="text" name="kegiatan"><br><br>
+
+    <label>Foto BON (URL):</label>
+    <input type="url" name="foto_bon"><br><br>
+
+    <label>Foto Unit Saat Pengisian (URL):</label>
+    <input type="url" name="foto_unit_pengisian"><br><br>
+
+    <label>Foto Flow Meter (URL):</label>
+    <input type="url" name="foto_flow_meter"><br><br>
+
+    <label>Hour Meter Alat:</label>
+    <input type="text" name="hour_meter"><br><br>
+
+    <button type="submit">Kirim</button>
+  </form>
+
+  <p id="status"></p>
+
+  <script>
+    const form = document.getElementById('bbmForm');
+    const status = document.getElementById('status');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch("https://script.google.com/macros/s/AKfycby-5toVPvpopr2SSRA0aR6XawatlDNENTZNBjPEibb6ENCkqJepvCF8WOLGV5lYYiAUrQ/exec", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data)
+        });
+
+        const text = await res.text();
+        status.textContent = "✅ " + text;
+      } catch (err) {
+        status.textContent = "❌ Gagal mengirim: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
